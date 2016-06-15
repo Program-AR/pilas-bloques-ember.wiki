@@ -11,27 +11,33 @@ Es necesario instalar los siguientes paquetes: nodejs, npm.
 En Debian además es necesario el paquete nodejs-legacy.
 
 En Debian esto puede lograrse ejecutando
+
     apt-get install nodejs npm nodejs-legacy
 
 Deben instalarse de manera global los siguientes paquetes via npm: grunt-cli, bower, nw (versión 0.12.3)
+
     npm install -g grunt-cli
     npm install -g bower
     npm install -g nw@0.12.3
 
 ## Clonado del repositorio
 Ejecutar el siguiente comando en una terminal
+
     git clone git@github.com:Program-AR/pilas-engine-bloques.git
 
 Una vez finalizada la clonación del repositorio, se habrá creado un directorio `pilas-engine-bloques` con su contenido.
 
 ## Instalación de dependencias
+El siguiente comando facilita la tarea de instalar otras dependencias y vincularlas, incluyendo proyectos en otros repositorios, como pilasweb, blockly y los ejercicios de Pilas:
+
     make full
 
 ## Construcción del proyecto
 Para compilar el proyecto, se puede utilizar el siguiente comando:
+
     make compilar
 
-Al finalizar, el proyecto compilado se encontrará en el directorio `dist/`
+Al finalizar, el resultado de la compilación se encontrará en el directorio `dist/`
 
 ## Ejecución
 Dependiendo de la plataforma el proyecto puede ejecutarse utilizando
