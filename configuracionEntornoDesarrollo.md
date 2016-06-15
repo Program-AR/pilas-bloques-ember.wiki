@@ -7,13 +7,36 @@ Esta guía intenta ser agnóstica con respecto al sistema operativo, los pasos d
 Se supone que las herramientas git y make ya se encuentran instaladas en el sistema.
 
 ## Instalación de dependencias
-Es necesario instalar los siguientes paquetes: nodejs, npm
+Es necesario instalar los siguientes paquetes: nodejs, npm.
+En Debian además es necesario el paquete nodejs-legacy.
 
 En Debian esto puede lograrse ejecutando
-    apt-get install nodejs npm
+    apt-get install nodejs npm nodejs-legacy
+
+Deben instalarse de manera global los siguientes paquetes via npm: grunt-cli, bower, nw (versión 0.12.3)
+    npm install -g grunt-cli
+    npm install -g bower
+    npm install -g nw@0.12.3
 
 ## Clonado del repositorio
 Ejecutar el siguiente comando en una terminal
     git clone git@github.com:Program-AR/pilas-engine-bloques.git
 
 Una vez finalizada la clonación del repositorio, se habrá creado un directorio `pilas-engine-bloques` con su contenido.
+
+## Instalación de dependencias
+    make full
+
+## Construcción del proyecto
+Para compilar el proyecto, se puede utilizar el siguiente comando:
+    make compilar
+
+Al finalizar, el proyecto compilado se encontrará en el directorio `dist/`
+
+## Ejecución
+Dependiendo de la plataforma el proyecto puede ejecutarse utilizando
+    make ejecutar_linux
+
+o
+
+    make ejecutar_mac
