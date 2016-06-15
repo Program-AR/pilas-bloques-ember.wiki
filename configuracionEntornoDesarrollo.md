@@ -35,6 +35,7 @@ Al finalizar, el proyecto compilado se encontrará en el directorio `dist/`
 
 ## Ejecución
 Dependiendo de la plataforma el proyecto puede ejecutarse utilizando
+
     make ejecutar_linux
 
 o
