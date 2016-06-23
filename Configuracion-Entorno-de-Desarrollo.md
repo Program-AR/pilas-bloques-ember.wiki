@@ -47,3 +47,7 @@ Dependiendo de la plataforma el proyecto puede ejecutarse utilizando
 o
 
     make ejecutar_mac
+
+En desarrollo también puede ejecutarse corriendo:
+
+    ./node_modules/ember-cli/bin/ember serve
