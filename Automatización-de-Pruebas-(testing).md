@@ -8,7 +8,9 @@ La forma más sencilla de poner a ejecutar los tests es ejecutar este comando:
 ember test
 ```
 
-Esto va a iniciar una serie de pruebas usando phantomjs directamente en consola.
+Esto va a iniciar una serie de pruebas usando phantomjs directamente en consola:
+
+![](imagenes/tests/test.png)
 
 Otra opción válida es ejecutar el servidor de desarrollo de ember y luego acceder a la ruta "/test":
 
@@ -19,6 +21,8 @@ open http://localhost:4200/tests
 
 En pantalla deberías ver el resultado de los tests mientras se ejecutan:
 
+![](imagenes/tests/serve.png)
+
 
 Por último, la tercer opción es ideal para cuando estamos desarrollando nueva funcionalidad o probando los tests en distintos entornos, ejecutá el siguiente comando:
 
@@ -28,7 +32,7 @@ ember test --server
 
 Esto va a ejecutar los tests de forma contínua, sobre phantomjs y cualquier navegador que visite la URL que aparece en consola:
 
-
+![](imagenes/tests/watch.png)
 
 ## Pruebas automáticas
 
