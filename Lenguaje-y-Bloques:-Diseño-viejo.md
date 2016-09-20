@@ -62,6 +62,11 @@ La razón por la que las categorías se obtienen a través de `Lenguaje.ordenCat
 # Lenguaje (Code Generation)
 
 * **TODO: POR ESCRIBIR**
+* Cada bloque registra una función en Blockly.NombreDelLenguaje[idDelBloque] que es la función que escupe el código a generar. (ver abajo, Registro de Bloques).
+* Pilas Bloques toma su clase Bloque (de Bloques.js) y **lo que registra en Blockly es el método `block_javascript(block)`** .
+* Entonces, _el código generado se encuentra viendo los métodos `block_javascript(block)` en bloques.js .
+* En estos métodos hay mucha magia negra, y merecen refactor, que hay que hacer leyendo la documentación de Blockly. OJO. Acá es donde están resueltos los problemas de evaluación recursiva de expresiones, y de llamados a métodos, y definición de procedimientos... El código fuerte está en los métodos block_javascript(block) de los objetos que heredan de Bloque.
+* **TODO: POR ESCRIBIR**
 
 # Registro de bloques
 
