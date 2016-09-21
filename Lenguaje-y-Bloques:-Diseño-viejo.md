@@ -12,11 +12,11 @@ Para poder decidir un buen diseño, hay que primero documentar el existente.
 
 Al utilizar Blockly, es necesario pensar en estas partes:
 * La definición **visual de cada bloque**.
-
+![def visual bloque](imagenes/disenioViejo/blockVisual.png)
 * El **toolbox** (que define categorías y dónde van a estar los bloques creados)
-![toolbox](https://cloud.githubusercontent.com/assets/5421992/18689929/00a1984c-7f62-11e6-95cf-57f839ebebc5.png)
+![toolbox](imagenes/disenioViejo/toolbox.png)
 * El **lenguaje** (que especifica, para cada bloque del toolbox, cómo se armará el _texto final_ que representa lo que programamos)
-![lenguaje](https://cloud.githubusercontent.com/assets/5421992/18690125/056d0d6a-7f63-11e6-8e18-fee364d2fc41.png)
+![lenguaje](imagenes/disenioViejo/lenguajeDef.png)
 
 # Toolbox (bloques y categorías)
 
@@ -51,7 +51,7 @@ Nos creamos nuestros propios objetos para poderles pedir a cada uno que **escupa
 | Categoria | generarXML(bloques) | A partir de muchos bloques, devuelve el xml correspondiente a la categoría, que luego irá en el toolbox (y tendrá todos esos bloques dentro) |
 | Bloque | build() | Devuelve el xml correspondiente a ese bloque |
 
-> Nota: Estaría bueno hacer un refactor que haga que todos esos métodos se llamen igual: xml(). Así se entiende que devuelven el xml, muy simple. 
+> Nota: Estaría bueno hacer un refactor que haga que todos esos métodos se llamen igual: xml(). Así se entiende que devuelven el xml, muy simple.
 
 > Nota: Otro refactor bueno sería cambiar el nombre de la clase "Lenguaje" por "Toolbox", ya que no es el lenguaje de posta. El lenguaje de posta debería ser el conjunto de métodos `block_javascript()` (ver abajo).
 
@@ -59,7 +59,7 @@ La razón por la que las categorías se obtienen a través de `Lenguaje.ordenCat
 
 ## Resumen
 
-* Para escupir el XML del toolbox es necesario "llenar" al lenguaje con las clases de bloques que se desea, y luego al mandarle el mensaje `build()` se obtiene el XML para el toolbox. 
+* Para escupir el XML del toolbox es necesario "llenar" al lenguaje con las clases de bloques que se desea, y luego al mandarle el mensaje `build()` se obtiene el XML para el toolbox.
 * Cuando hacemos `Blockly.inject(...` Allí el mensaje `Actividad.obtenerLenguaje()` **toma los bloques de la actividad**, se los carga al lenguaje, y llama al método `Lenguaje.build()`.
 * Esto es **independiente del lenguaje**. Podríamos decir que, si quisiéramos generar el lenguaje "Gobstones", siempre vamos a necesitar hacer lo mismo: definir un toolbox, con categorías y un orden, y armar el xml.
 
@@ -123,4 +123,4 @@ En conclusión, si se quiere definir un bloque para el que se mantiene la vista 
 
 
 > Nota: Para crear nuestro propio lenguaje Blockly.PilasBloquesProgramBuilder, una de las posibilidades sería cambiar este método `registrarGeneracionJS()` para que cargue las cosas en ese lenguaje en vez de en JavaScript. (Además habría que agregar varias otras cosas al lenguaje).
-> Una primera aproximación podría ser: `Blockly.PilasBloquesProgramBuilder = Blockly.JavaScript.clone()` y apartir de ahí pisar cosas. Ó hacer que herede :smile: 
+> Una primera aproximación podría ser: `Blockly.PilasBloquesProgramBuilder = Blockly.JavaScript.clone()` y apartir de ahí pisar cosas. Ó hacer que herede :smile:
