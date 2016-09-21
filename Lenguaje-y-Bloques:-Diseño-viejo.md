@@ -11,15 +11,15 @@ Para poder decidir un buen diseño, hay que primero documentar el existente.
 # Partes involucradas
 
 Al utilizar Blockly, es necesario pensar en estas partes:
-
-* El **toolbox** (que incluye la definición **gráfica** de cómo se verá tanto la lista de bloques como los propios bloques)
+* La definición **visual de cada bloque**.
+* El **toolbox** (que define categorías y dónde van a estar los bloques creados)
 ![toolbox](https://cloud.githubusercontent.com/assets/5421992/18689929/00a1984c-7f62-11e6-95cf-57f839ebebc5.png)
 * El **lenguaje** (que especifica, para cada bloque del toolbox, cómo se armará el _texto final_ que representa lo que programamos)
 ![lenguaje](https://cloud.githubusercontent.com/assets/5421992/18690125/056d0d6a-7f63-11e6-8e18-fee364d2fc41.png)
 
-# Toolbox (Parte visual)
+# Toolbox (bloques y categorías)
 
-Los bloques se definen visualmente a través de un XML.
+El toolbox se define a través de un XML.
 
 ## ¿Dónde se arma el toolbox?
 
@@ -52,12 +52,17 @@ Nos creamos nuestros propios objetos para poderles pedir a cada uno que **escupa
 
 > Nota: Estaría bueno hacer un refactor que haga que todos esos métodos se llamen igual: xml(). Así se entiende que devuelven el xml, muy simple. 
 
+> Nota: Otro refactor bueno sería cambiar el nombre de la clase "Lenguaje" por "Toolbox", ya que no es el lenguaje de posta. El lenguaje de posta debería ser el conjunto de métodos `block_javascript()` (ver abajo).
+
 La razón por la que las categorías se obtienen a través de `Lenguaje.ordenCategorias()` es para que el toolbox se cree con las categorías en ese orden. La razón por la que los bloques conocen a las categorías y no al revés, es para tener la facilidad de definir, en cada bloque, a qué categoría pertenece, y no tener que andar saltando a otra clase para hacerlo (se define en el mismo bloque).
 
 ## Resumen
 
 * Para escupir el XML del toolbox es necesario "llenar" al lenguaje con las clases de bloques que se desea, y luego al mandarle el mensaje `build()` se obtiene el XML para el toolbox. 
 * Cuando hacemos `Blockly.inject(...` Allí el mensaje `Actividad.obtenerLenguaje()` **toma los bloques de la actividad**, se los carga al lenguaje, y llama al método `Lenguaje.build()`.
+* Esto es **independiente del lenguaje**. Podríamos decir que, si quisiéramos generar el lenguaje "Gobstones", siempre vamos a necesitar hacer lo mismo: definir un toolbox, con categorías y un orden, y armar el xml.
+
+# Definición visual de un bloque
 
 # Lenguaje (Code Generation)
 
@@ -74,7 +79,7 @@ Para que todo lo anterior funcione, **antes de inyectar el toolbox** hay que **r
 
 Es por eso que cada llamada a `Lenguaje.agregar_bloque(claseBloque)` (al construir el toolbox) lo que hace es registrar ambas cosas:
 
-![Bloque registrar](http://yuml.me/diagram/plain;dir:LR/class/[Bloque|id|registrar_en_blockly();registrarVista();registrarGeneracionJS()])
+![Bloque registrar](http://yuml.me/diagram/plain;dir:LR/class/[Bloque|id|registrar_en_blockly();registrarVista();registrarGeneracionJS()]^-[CambioDeJSDeBlockly||registrar_en_blockly()])
 
 ```javascript
   registrar_en_blockly() {
@@ -99,5 +104,22 @@ Es por eso que cada llamada a `Lenguaje.agregar_bloque(claseBloque)` (al constru
   },
 ```
 
-> Nota: El refactor que habría que hacer para crear nuestro propio lenguaje Blockly.PilasBloquesProgramBuilder sería cambiar este método `registrarGeneracionJS()` para que cargue las cosas en ese lenguaje en vez de en JavaScript. (Además habría que agregar varias otras cosas al lenguaje).
+Además, es interesante ver que la clase `CambioJSDeBlockly` está allí para sobreescribir el método `registrar_en_blockly()`. La idea es que los bloques que hereden de CambioJSDeBlockly **no registren su vista**, ya que la vista es la que viene definida por defecto en Blockly [acá](https://github.com/Program-AR/blockly/tree/master/blocks).
+
+```javascript
+var CambioDeJSDeBlocky = Bloque.extend({
+  registrar_en_blockly() {
+    // La vista ya está registrada originalmente por el lenguaje Javascript.
+    // Sólo registro la generación diferente de código
+    this.registrarGeneracionJS();
+  },
+});
+```
+
+Por ejemplo, el bloque cuyo id es `procedures_callnoreturn`, que es la llamada a un procedimiento, está definido visualmente por defecto en Blockly.Blocks, y el comportamiento está definido en nuestro [bloques.js](https://github.com/Program-AR/pilas-bloques/blob/272a70140fc68244499968b3f3b0671b5dfe90a3/app/actividades/bloques.js#L168).
+
+En conclusión, si se quiere definir un bloque para el que se mantiene la vista original por defecto de Blockly, hay que heredar de `CambioDeJSDeBlocky`.
+
+
+> Nota: Para crear nuestro propio lenguaje Blockly.PilasBloquesProgramBuilder, una de las posibilidades sería cambiar este método `registrarGeneracionJS()` para que cargue las cosas en ese lenguaje en vez de en JavaScript. (Además habría que agregar varias otras cosas al lenguaje).
 > Una primera aproximación podría ser: `Blockly.PilasBloquesProgramBuilder = Blockly.JavaScript.clone()` y apartir de ahí pisar cosas. Ó hacer que herede :smile: 
