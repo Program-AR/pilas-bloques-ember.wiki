@@ -12,6 +12,7 @@ Para poder decidir un buen diseño, hay que primero documentar el existente.
 
 Al utilizar Blockly, es necesario pensar en estas partes:
 * La definición **visual de cada bloque**.
+
 * El **toolbox** (que define categorías y dónde van a estar los bloques creados)
 ![toolbox](https://cloud.githubusercontent.com/assets/5421992/18689929/00a1984c-7f62-11e6-95cf-57f839ebebc5.png)
 * El **lenguaje** (que especifica, para cada bloque del toolbox, cómo se armará el _texto final_ que representa lo que programamos)
