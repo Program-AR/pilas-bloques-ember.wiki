@@ -65,9 +65,33 @@ La razón por la que las categorías se obtienen a través de `Lenguaje.ordenCat
 
 # Definición visual de un bloque
 
+Pilas Bloques utiliza la API Javascript de Blockly, en lugar del JSON. Esto permite usar la jerarquía de objetos Bloque de Pilas Bloques para hacer la creación más flexible. (En la [doc oficial](https://developers.google.com/blockly/guides/create-custom-blocks/define-blocks) elegir la solapa "Javascript" para ver los ejemplos con esa API)
+
+## ¿Dónde se define la parte visual?
+
+Todos los Bloques que heredan de la clase Bloque implementan el método `block_init()`. Ese es el mensaje que se ejecuta cuando se desea construir visualmente un bloque:
+
+![Visual bloque](http://yuml.me/5ca956a8)
+
+El mensaje `block_init()` se wrappea en `Bloque.registrarVista()` como el método `init()` que llama Blockly para crearlo.
+
+En otras palabras, **en `block_init()` se escribe el código de la API Javascript de Blockly**:
+
+```javascript
+var EstructuraDeControl = Bloque.extend({
+  block_init(block) {
+    this._super(block);
+    block.setColour(Blockly.Blocks.loops.COLOUR);
+    block.setInputsInline(true);
+    block.setPreviousStatement(true);
+    block.setNextStatement(true);
+  }
+});
+```
+
 # Lenguaje (Code Generation)
 
-* **TODO: POR ESCRIBIR**
+* Documentación oficial de Blockly [acá](https://developers.google.com/blockly/guides/create-custom-blocks/generating-code).
 * Cada bloque registra una función en Blockly.NombreDelLenguaje[idDelBloque] que es la función que escupe el código a generar. (ver abajo, Registro de Bloques).
 * Pilas Bloques toma su clase Bloque (de Bloques.js) y **lo que registra en Blockly es el método `block_javascript(block)`** .
 * Entonces, _el código generado se encuentra viendo los métodos `block_javascript(block)` en bloques.js_ .
@@ -124,3 +148,28 @@ En conclusión, si se quiere definir un bloque para el que se mantiene la vista 
 
 > Nota: Para crear nuestro propio lenguaje Blockly.PilasBloquesProgramBuilder, una de las posibilidades sería cambiar este método `registrarGeneracionJS()` para que cargue las cosas en ese lenguaje en vez de en JavaScript. (Además habría que agregar varias otras cosas al lenguaje).
 > Una primera aproximación podría ser: `Blockly.PilasBloquesProgramBuilder = Blockly.JavaScript.clone()` y apartir de ahí pisar cosas. Ó hacer que herede :smile:
+
+
+# AccionBuilder
+
+Sirve para crear los bloques específicos para cada actividad, que no son genéricos como la AlternativaCondicional (Si) ó un bloque ProcedureCall.
+
+> Nota: Un refactor posible podría ser que AccionBuilder pase a llamarse BlockBuilder.
+
+> También hay que volarle el código repetido.
+Un ejemplo de definición de par
+
+# Resumen
+
+* La clase `Bloque`, de la que heredan todos los bloques, tiene cuatro partes importantes que requieren ser definidos en las subclases:
+ * El método `block_init()` , que define cómo se construye visualmente un bloque. Usa la API Javascript de Blockly para construir la parte visual.
+ * El método `block_javascript()`, que define el String que escupirá Blockly al leer el workspace y pasar por ese bloque. Usa una API diferente que sirve para _leer el estado actual_  del bloque ya construido.
+ * El atributo `id`, que es el id del bloque que usará Blockly para referirse internamente a él.
+ * El método `build()`, que escupe el xml para el toolbox y para el workspace, que Blockly usa para saber dónde crear el bloque.
+* El `AccionBuilder` es un Builder que permite crear de manera uniforme y desde sólo ese punto de entrada, olvidándose de las 4 partes anteriores, los bloques más sencillos y diversos que aparecen en todas las actividades: las típicas "Primitivas" (con el mensaje `build(...)`) y los "Sensores" (con el mensaje `buildSensor()`)
+
+ > Nota: Un refactor interesante sería hacer que el Bloque.id sea un método, para no tener que redefinir el método init() en todas las subclases de Bloque. ¡Usar un Template Method! Mucho más prolijo que el super() en todos lados.
+
+# Más Info sobre Blockly
+
+* Es muy buena la guía que hay en la página de Blockly. La sección de [Custom Blocks](https://developers.google.com/blockly/guides/create-custom-blocks/overview) es altamente recomendable, y se lee rápido.
