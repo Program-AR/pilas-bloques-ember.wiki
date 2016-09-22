@@ -153,7 +153,7 @@ En conclusión, si se quiere definir un bloque para el que se mantiene la vista 
 
 # AccionBuilder
 
- El `AccionBuilder` es un Builder que permite crear de manera uniforme y desde sólo ese punto de entrada, olvidándose de las 4 partes anteriores, los bloques más sencillos y diversos que aparecen en todas las actividades: las típicas "Primitivas" (con el mensaje `build(...)`) y los "Sensores" (con el mensaje `buildSensor()`)
+ El `AccionBuilder` es un Builder que permite crear de manera uniforme y desde sólo ese punto de entrada y sin pensar en el objeto Bloque, los bloques más sencillos y diversos que aparecen en todas las actividades: las típicas "Primitivas" (con el mensaje `build(...)`) y los "Sensores" (con el mensaje `buildSensor()`)
 
  Recibe un objeto con 5 atributos:
 
