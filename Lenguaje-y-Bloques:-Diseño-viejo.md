@@ -152,12 +152,31 @@ En conclusión, si se quiere definir un bloque para el que se mantiene la vista 
 
 # AccionBuilder
 
-Sirve para crear los bloques específicos para cada actividad, que no son genéricos como la AlternativaCondicional (Si) ó un bloque ProcedureCall.
+ El `AccionBuilder` es un Builder que permite crear de manera uniforme y desde sólo ese punto de entrada, olvidándose de las 4 partes anteriores, los bloques más sencillos y diversos que aparecen en todas las actividades: las típicas "Primitivas" (con el mensaje `build(...)`) y los "Sensores" (con el mensaje `buildSensor()`)
 
-> Nota: Un refactor posible podría ser que AccionBuilder pase a llamarse BlockBuilder.
+ Recibe un objeto con 5 atributos:
+
+ * _descripcion_ es el texto que aparecerá en el bloque
+ * _id_ es el que usa Blockly para registrar el bloque.
+ * _icono_ es el ícono que irá junto al texto de la primitiva para reforzar su significado.
+ * _comportamiento_ es el comportamiento de ejerciciosPilas al que se asocia este bloque (parte del Code Generator para este bloque, esta info irá en el método `block_javascript()`)
+ * _argumentos_ es el argumento del comportamiento.
+
+Ejemplo:
+
+```javascript
+var AlimentarPez = AccionBuilder.build({
+  descripcion: 'Alimentar pez',
+  id: 'AlimentarPez',
+  icono: 'icono.pez.png',
+  comportamiento: 'RecogerPorEtiqueta',
+  argumentos: '{etiqueta: "PezAnimado", idTransicion: "alimentarPez"}',
+});
+```
+
+> Nota: Un refactor posible podría ser que AccionBuilder pase a llamarse PrimitiveBuilder.
 
 > También hay que volarle el código repetido.
-Un ejemplo de definición de par
 
 # Resumen
 
