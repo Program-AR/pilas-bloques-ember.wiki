@@ -58,4 +58,76 @@ Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al
 
 ![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado%7Bbg:wheat%7D],[ComportamientoAnimado]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
 
+### Interfaz
+
+La clase `ComportamientoAnimado` tiene tres responsabilidades importantes, y son la razón de que esta exista: **animar**, definir **hooks adicionales** y definir **verificaciones**:
+
+1. Configurando un nombre de animación, **ejecuta una animación en un actor**.
+1. Agrega dos **hooks** para ejecutar comportamiento, que se agregan al actualizar (deprecado):
+  1. `preAnimacion()` se ejecutará antes de comenzar a animar al personaje.
+  1. `postAnimacion()` se ejecutará luego de finalizar la animación del personaje.
+  1. `doActualizar()` **reemplaza al actualizar()**. Es el análogo al método actualizar del comportamiento, sólo que cambia de nombre para no confundirlo (y porque el otro método no tiene).
+1. Permite definir **verificaciones**, que son chequeos que se hacen antes y después de ejecutarse el comportamiento, y sirven para definir cierta lógica de dominio (por ejemplo, no caerse de la cuadrícula, no cerrar los ojos si ya están cerrados, etc.)
+
+En el [código](https://github.com/Program-AR/pilas-bloques/blob/master/ejerciciosPilas/src/comportamientos/ComportamientoAnimado.ts#L5) hay ejemplos útiles:
+
+#### Ejemplo sólo para animar
+
+Puede usarse directamente de esta manera:
+
+```javascript
+    actor.hacer_luego(ComportamientoAnimado,{nombreAnimacion: 'correr'});
+```
+
+De esta manera el actor se animará sin hacer otra cosa.
+
+#### Ejemplo para animar y hacer algo al final
+
+Otra manera de usarlo es así:
+
+```javascript
+    actor.hacer_luego(Explotar);
+```
+
+Donde `Explotar` es una subclase y tiene definidos los siguientes métodos:
+
+```javascript
+    nombreAnimacion(){
+		return 'explosion'
+	};
+    postAnimacion(){
+		this.receptor.eliminar();
+	}
+```
+
+#### Ejemplo para usarlo como el clásico Comportamiento
+
+Otra manera de usarlo es independientemente de la animación
+(Para decidir uno cuándo termina el comportamiento)
+
+```javascript
+    actor.hacer_luego(MoverEnX,{destino: 50});
+```
+
+Donde `MoverEnX` es subclase de `ComportamientoAnimado` y define:
+
+```javascript
+	nombreAnimacion(){
+		return 'correr';
+	};
+	doActualizar(){
+		super.doActualizar();
+		this.receptor.x = this.receptor.x + 1;
+		if (this.receptor.x = this.argumentos.destino){
+			return true;
+		}
+	}
+```
+
+Mientras, la animación se ejecuta en un loop hasta que doActualizar devuelve true.
+
+#### Ejemplo para definir una verificación
+
+(falta hacer)
+
 ## TODO
