@@ -56,6 +56,6 @@ Sin embargo, si bien es necesario entender este modelo, en Pilas Bloques es _muy
 
 Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al final_ ó _al principio_, y además casi todas las acciones tienen algún tipo de _animación_, se creó la clase `ComportamientoAnimado`, de la que heredan casi todos los comportamientos de Pilas Bloques.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]^-[ComportamientoAnimado]^⁻[MovimientoAnimado],[ComportamientoAnimado]^⁻[Decir],[ComportamientoAnimado]^⁻[ComportamientoColision])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado%7Bbg:wheat%7D],[ComportamientoAnimado]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
 
 ## TODO
