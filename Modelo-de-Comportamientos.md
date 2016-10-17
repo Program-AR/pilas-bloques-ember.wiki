@@ -21,7 +21,7 @@ En otras palabras, los actores entienden el mensaje "hacer_luego", que recibe **
 
 Para funcionar, el comportamiento debe implementar dos métodos muy importantes: el método `iniciar()` y el método `actualizar()`.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()<abstracto>]^-[Saltar||iniciar(receptor);actualizar()])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]^-[Saltar||iniciar(receptor);actualizar()])
 
 El método `iniciar(receptor)` debe, además de guardar el receptor del comportamiento (que es el actor que estará _haciendo la acción_), realizar todas las configuraciones iniciales. Se ejecuta _apenas se llama el método actor.hacer_luego_.
 
@@ -56,6 +56,6 @@ Sin embargo, si bien es necesario entender este modelo, en Pilas Bloques es _muy
 
 Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al final_ ó _al principio_, y además casi todas las acciones tienen algún tipo de _animación_, se creó la clase `ComportamientoAnimado`, de la que heredan casi todos los comportamientos de Pilas Bloques.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()<abstracto>]^-[ComportamientoAnimado||]^⁻[MovimientoAnimado],[ComportamientoAnimado]^⁻[Decir],[ComportamientoAnimado]^⁻[ComportamientoColision])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]^-[ComportamientoAnimado]^⁻[MovimientoAnimado],[ComportamientoAnimado]^⁻[Decir],[ComportamientoAnimado]^⁻[ComportamientoColision])
 
 ## TODO
