@@ -155,7 +155,8 @@ La colección `verificacionesPre` tiene las verificaciones que se realizan previ
 
 El `ComportamientoConVelocidad` existe para solucionar el problema de _elegir la velocidad de ejecución_ del `ComportamientoAnimado`.
 
-> Quizás se podría haber codeado directamente sobre el `ComportamientoAnimado`. Podría hacerse un refactor
+> Quizás se podría haber codeado directamente sobre el `ComportamientoAnimado`. Podría hacerse un refactor.
+> En todo caso, el refactor es necesario porque hoy no todos los comportamientos pasan por el comportamiento con velocidad.
 
 Utiliza dos conceptos: la **cantidad de pasos** necesaria para completar el comportamiento, y la **velocidad** propiamente dicha a la cual deben ejecutarse.
 
@@ -222,9 +223,29 @@ setearEstadoFinalDeseado(){
 
 ### ComportamientoColision
 
-TODO: HACER DIAGRAMA
+El `ComportamientoColision` sirve para que el actor realice una acción cuando está colisionando con otro (si no está colisionando, lanza una excepción)
+
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[ComportamientoAnimado]%5E-[ComportamientoColision||metodo(objetoTocado)%20(abstracto)],[ComportamientoColision]%5E%E2%81%BB[RecogerPorEtiqueta||metodo(objetoTocado)],[ComportamientoColision]%5E%E2%81%BB[ContarPorEtiqueta||metodo(objetoTocado)],[ComportamientoColision]%5E%E2%81%BB[...%20etc%20...])
+
+Ejemplos bastante usados de comportamientos que heredan de `ComportamientoColision` son:
+
+* `RecogerPorEtiqueta` , en sus argumentos recibe una etiqueta, que permite armar una acción de "recoger manzana" ó "recoger sandía"
+
+```javascript
+  //Recoge (hace desaparecer) una banana
+  actor.hacer_luego(RecogerPorEtiqueta,{etiqueta: "BananaAnimada"})
+```
+
+* `ContarPorEtiqueta` , en sus argumentos recibe una etiqueta, que permite "contar" (incrementar un contador).
+
+```javascript
+  //Cuenta una manzana
+  actor.hacer_luego(ContarPorEtiqueta,{etiqueta: "Manzana"})
+```
 
 > Por Gauss, hay que cambiar el nombre del método `metodo()`
+> También podría heredar de ComportamientoConVelocidad, en lugar de heredar de ComportamientoAnimado.
+> Otro refactor pendiente es sacarle el comportamientoAdicional, y quien quiera hacer dos comportamientos que use la SecuenciaAnimada
 
 ### Movimientos en la cuadrícula
 
@@ -295,7 +316,3 @@ La ventaja de este comportamiento es que no necesita argumentos, porque calcula 
 ```
 
 De más está decir que para que los movimientos en cuadrícula funcionen, el actor debe tener seteada su `cuadricula`. Y la animación por defecto que ejecuta es "correr", como todo movimiento animado.
-
-### Comportamiento RecogerPorEtiqueta
-
-TODO
