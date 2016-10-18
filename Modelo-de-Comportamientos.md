@@ -10,7 +10,7 @@ El presente documento describe la jerarquía de comportamientos existente en Pil
 
 ## Ejemplo en Pilas Web
 
-En Pilas Web, Si se tiene a un actor "Mono" y se desea que el mono salte, se debe hacer:
+En Pilas Web, si se tiene a un actor "Mono" y se desea que el mono salte, se debe hacer:
 
 ```javascript
   var mono = pilas.actores.Mono(0,0);
@@ -140,16 +140,22 @@ Si quiero verificar, antes de que el comportamiento "colisión" se ejecute, que 
 ```javascript
 class ComportamientoColision extends ComportamientoAnimado {
   configurarVerificaciones() {
-    this.verificacionesPre.push(new Verificacion(() => this.colisiona(), "No hay nada para colisionar"));
+    this.verificacionesPre.push(new Verificacion(() => this.colisiona(), "¡Acá no hay manzana!"));
   }
 }
 ```
 
 La `Verificacion` es un objeto que se construye con dos parámetros: Una **función** (que es la que debe devolver true si está todo bien) y el **string de error** a mostrar al usuario.
 
+La colección `verificacionesPre` tiene las verificaciones que se realizan previo a la ejecución del comportamiento. La colección `verificacionesPost` tiene las que se realizan luego. Cuando una verificación falla, el resultado en Pilas Bloques es que el autómata dice con un globo de diálogo el mensaje anterior:
+
+![verificacion](imagenes/comportamientos/verificacion.png)
+
 ## Clase ComportamientoConVelocidad (Pilas Bloques)
 
-El `ComportamientoConVelocidad` existe para solucionar el problema de _elegir la velocidad de ejecución_ del `ComportamientoAnimado`. Quizás se podría haber codeado directamente sobre el `ComportamientoAnimado`.
+El `ComportamientoConVelocidad` existe para solucionar el problema de _elegir la velocidad de ejecución_ del `ComportamientoAnimado`.
+
+> Quizás se podría haber codeado directamente sobre el `ComportamientoAnimado`. Podría hacerse un refactor
 
 Utiliza dos conceptos: la **cantidad de pasos** necesaria para completar el comportamiento, y la **velocidad** propiamente dicha a la cual deben ejecutarse.
 
