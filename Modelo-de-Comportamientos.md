@@ -56,18 +56,25 @@ Sin embargo, si bien es necesario entender este modelo, en Pilas Bloques es _muy
 
 Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al final_ ó _al principio_, y además casi todas las acciones tienen algún tipo de _animación_, se creó la clase `ComportamientoAnimado`, de la que heredan casi todos los comportamientos de Pilas Bloques.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado%7Bbg:wheat%7D],[ComportamientoAnimado]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado%7Bbg:wheat%7D||preAnimacion() (abstracto);postAnimacion() (abstracto);doActualizar();configurarVerificaciones() (abstracto)],[ComportamientoAnimado]%5E%E2%81%BB[ComportamientoConVelocidad],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
 
 ### Interfaz
 
 La clase `ComportamientoAnimado` tiene tres responsabilidades importantes, y son la razón de que esta exista: **animar**, definir **hooks adicionales** y definir **verificaciones**:
 
-1. Configurando un nombre de animación, **ejecuta una animación en un actor**.
-1. Agrega dos **hooks** para ejecutar comportamiento, que se agregan al actualizar (deprecado):
+1. Configurando un nombre de animación, **ejecuta una animación en un actor**. Esto se consigue ya sea pasando el argumento `nombreAnimacion` ó redefiniendo el método de mismo nombre.
+1. Agrega dos **hooks** para ejecutar comportamiento, que se agregan al viejo hook "actualizar" (en esta clase, el `actualizar()` está deprecado):
   1. `preAnimacion()` se ejecutará antes de comenzar a animar al personaje.
   1. `postAnimacion()` se ejecutará luego de finalizar la animación del personaje.
   1. `doActualizar()` **reemplaza al actualizar()**. Es el análogo al método actualizar del comportamiento, sólo que cambia de nombre para no confundirlo (y porque el otro método no tiene).
-1. Permite definir **verificaciones**, que son chequeos que se hacen antes y después de ejecutarse el comportamiento, y sirven para definir cierta lógica de dominio (por ejemplo, no caerse de la cuadrícula, no cerrar los ojos si ya están cerrados, etc.)
+1. Permite definir **verificaciones**, que son chequeos que se hacen antes y después de ejecutarse el comportamiento, y sirven para definir cierta lógica de dominio (por ejemplo, no caerse de la cuadrícula, no cerrar los ojos si ya están cerrados, etc.) Se consigue redefiniendo el método `configurarVerificaciones()`.
+
+```javascript
+  configurarVerificaciones() {
+    // son varios llamados a verificacionesPre.push
+    // y a verificacionesPost.push
+  }
+```
 
 En el [código](https://github.com/Program-AR/pilas-bloques/blob/master/ejerciciosPilas/src/comportamientos/ComportamientoAnimado.ts#L5) hay ejemplos útiles:
 
@@ -128,6 +135,79 @@ Mientras, la animación se ejecuta en un loop hasta que doActualizar devuelve tr
 
 #### Ejemplo para definir una verificación
 
-(falta hacer)
+Si quiero verificar, antes de que el comportamiento "colisión" se ejecute, que efectivamente esté tocando algo:
 
-## TODO
+```javascript
+class ComportamientoColision extends ComportamientoAnimado {
+  configurarVerificaciones() {
+    this.verificacionesPre.push(new Verificacion(() => this.colisiona(), "No hay nada para colisionar"));
+  }
+}
+```
+
+La `Verificacion` es un objeto que se construye con dos parámetros: Una **función** (que es la que debe devolver true si está todo bien) y el **string de error** a mostrar al usuario.
+
+## Clase ComportamientoConVelocidad (Pilas Bloques)
+
+El `ComportamientoConVelocidad` existe para solucionar el problema de _elegir la velocidad de ejecución_ del `ComportamientoAnimado`. Quizás se podría haber codeado directamente sobre el `ComportamientoAnimado`.
+
+Utiliza dos conceptos: la **cantidad de pasos** necesaria para completar el comportamiento, y la **velocidad** propiamente dicha a la cual deben ejecutarse.
+
+De la documentación de la clase:
+
+```javascript
+/**
+ * @class ComportamientoConVelocidad
+ *
+ * Argumentos:
+ *    velocidad: Es un porcentaje. 100 significa lo más rápido. Debe ser 1 ó más.
+ *               Representa la cantidad de ciclos que efectivamente se ejecutan.
+ *    cantPasos: Mayor cantidad de pasos implica mayor "definicion" del movimiento.
+ *               Tambien tarda mas en completarse. Jugar tambien con la velocidad.
+ *               Como esto juega con la animacion, es preferible no tocarlo.
+ */
+```
+
+> Nota importante: Poniendo la cantidad de pasos en 1, el comportamiento debería requerir sólo 1 iteración para completarse.
+> Esto puede ser usado para **agilizar la ejecución de los tests.**
+
+Para que esto funcione, es necesario definir las subclases con dos métodos:
+
+```javascript
+  darUnPaso(){
+    // Debe redefinirse. Es el comportamiento a realizar en cada tick.
+  }
+  setearEstadoFinalDeseado(){
+    // Debe redefinirse. Sirve para asegurar que al terminar los pasos se llegue al estado deseado
+    // Por ejemplo, si me estoy moviendo a un lugar, setear ese lugar evita problemas de aproximación parcial.
+  }
+```
+
+La combinación obligada de los métodos `darUnPaso()` y `setearEstadoFinalDeseado()` **reemplazan al doActualizar() y similares**.
+
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[ComportamientoAnimado]%5E-[ComportamientoConVelocidad%7Bbg:wheat%7D|pasosRestantes|darUnPaso() (abstracto);setearEstadoFinalDeseado() (abstracto)],[ComportamientoConVelocidad]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[SaltarAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[...%20etc%20...])
+
+Lo interesante es que **al crear un comportamiento heredando de ComportamientoConVelocidad, automáticamente gano la posibilidad de definir la velocidad de animación**. Es el ejemplo del comportamiento `Eliminar`:
+
+```javascript
+class Eliminar extends ComportamientoConVelocidad {
+	postAnimacion(){
+		this.receptor.eliminar();
+	}
+}
+```
+
+Notar que sólo define el `postAnimacion()`, porque un objetivo de heredar de `ComportamientoConVelocidad` es ganar la posibilidad de definir la velocidad de ejecución de la animación. Un ejemplo de redefinición de los métodos `darUnPaso()` etc. está en `MovimientoAnimado`:
+
+```javascript
+darUnPaso(){
+    // el vector de avance se define a partir de la cantidad de pasos
+    this.receptor.x += this.vectorDeAvance.x;
+    this.receptor.y += this.vectorDeAvance.y;
+}
+
+setearEstadoFinalDeseado(){
+    this.receptor.x = this.destino.x;
+    this.receptor.y = this.destino.y;
+}
+```
