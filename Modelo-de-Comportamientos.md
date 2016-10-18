@@ -56,7 +56,7 @@ Sin embargo, si bien es necesario entender este modelo, en Pilas Bloques es _muy
 
 Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al final_ ó _al principio_, y además casi todas las acciones tienen algún tipo de _animación_, se creó la clase `ComportamientoAnimado`, de la que heredan casi todos los comportamientos de Pilas Bloques.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado%7Bbg:wheat%7D||preAnimacion() (abstracto);postAnimacion() (abstracto);doActualizar();configurarVerificaciones() (abstracto)],[ComportamientoAnimado]%5E%E2%81%BB[ComportamientoConVelocidad],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[Comportamiento|receptor|iniciar(receptor);actualizar()(abstract)]%5E-[ComportamientoAnimado||preAnimacion()(abstracto);postAnimacion()(abstracto);doActualizar();configurarVerificaciones()(abstracto)],[ComportamientoAnimado]%5E%E2%81%BB[ComportamientoConVelocidad],[ComportamientoAnimado]%5E%E2%81%BB[Decir],[ComportamientoAnimado]%5E%E2%81%BB[...%20etc%20...])
 
 ### Interfaz
 
@@ -185,7 +185,7 @@ Para que esto funcione, es necesario definir las subclases con dos métodos:
 
 La combinación obligada de los métodos `darUnPaso()` y `setearEstadoFinalDeseado()` **reemplazan al doActualizar() y similares**.
 
-![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[ComportamientoAnimado]%5E-[ComportamientoConVelocidad%7Bbg:wheat%7D|pasosRestantes|darUnPaso() (abstracto);setearEstadoFinalDeseado() (abstracto)],[ComportamientoConVelocidad]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[SaltarAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[...%20etc%20...])
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[ComportamientoAnimado]%5E-[ComportamientoConVelocidad|pasosRestantes|darUnPaso()%20(abstracto);setearEstadoFinalDeseado()%20(abstracto)],[ComportamientoConVelocidad]%5E%E2%81%BB[MovimientoAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[SaltarAnimado],[ComportamientoConVelocidad]%5E%E2%81%BB[...%20etc%20...])
 
 Lo interesante es que **al crear un comportamiento heredando de ComportamientoConVelocidad, automáticamente gano la posibilidad de definir la velocidad de animación**. Es el ejemplo del comportamiento `Eliminar`:
 
@@ -211,3 +211,5 @@ setearEstadoFinalDeseado(){
     this.receptor.y = this.destino.y;
 }
 ```
+
+## TODO (faltan comportamientos)
