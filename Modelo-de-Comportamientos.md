@@ -218,4 +218,78 @@ setearEstadoFinalDeseado(){
 }
 ```
 
-## TODO (faltan comportamientos)
+## Comportamientos comúnmente usados
+
+### ComportamientoColision
+
+TODO: HACER DIAGRAMA
+
+> Por Gauss, hay que cambiar el nombre del método `metodo()`
+
+### Movimientos en la cuadrícula
+
+#### MovimientoAnimado
+
+Antes de pasar a Movimientos en cuadrícula, conviene hacer una pequeña introducción sobre la implementación del `MovimientoAnimado`. Este comportamiento permite mover a un actor a cualquier punto ó en cualquier dirección y distancia, mientras avanza con una transición espacial y una animación.
+
+Como es un `MovimientoConVelocidad`, pueden definirse los pasos y la velocidad.
+
+```javascript
+* Argumentos:
+*    distancia: la distancia deseada de recorrer
+*    destino: alternativamente se puede proveer un objeto con x e y, que es el destino.
+*       NOTA: Si se proveen ambos distancia y destino, deben concordar, sino no se
+*              garantiza el comportamiento correcto del Movimiento.
+*    direccion: Sino, se puede proveer una direccion de movimiento. (instancia de Direc)
+```
+
+Ejemplo:
+
+```javascript
+  // Avanza en diagonal 50 px hacia arriba, a la velocidad por defecto
+  actor.hacer_luego(MovimientoAnimado,{direccion:new Direct(3,4), distancia:50})
+
+  // Avanza a la posición (40,100), a la velocidad 60%
+  actor.hacer_luego(MovimientoAnimado,{destino:{x:40,y:100}, velocidad:60})
+```
+
+![movAnimado](imagenes/comportamientos/movAnim.gif)
+
+La animación por defecto que ejecuta todo movimiento animado es 'correr'.
+
+Es interesante notar que `Direct` puede construirse de diferentes formas:
+
+```javascript
+  //Indicando un vector dirección
+  actor.hacer_luego(MovimientoAnimado,{direccion:new Direct(3,4), distancia:50})
+  //Indicando un ángulo en radianes
+  actor.hacer_luego(MovimientoAnimado,{direccion:new Direct(Math.PI), distancia:50})
+  //Indicando dos objetos ó dos puntos que definen una recta
+  actor.hacer_luego(MovimientoAnimado,{direccion:new Direct({x:0,y:5},{x:4,y:70}), distancia:50})
+```
+
+En cualquier caso, `Direct` tiene sólo dirección y sentido, pero _descarta información sobre el módulo_. Es decir, transforma todo a un versor. Por eso es necesario acompañar siempre con la distancia deseada cuando se usa `Direct`.
+
+#### Ahora sí, en la cuadrícula
+
+Como los movimientos en una cuadrícula son 4 y tienen muchos chequeos y cálculos de distancia en común, todos heredan de un único `MovimientoEnCuadricula`, que a su vez hereda de `MovimientoAnimado`, que es el que resuelve todos los problemas de animación.
+
+![Comportamiento](http://yuml.me/diagram/plain;dir:LR/class/[MovimientoAnimado]%5E-[MovimientoEnCuadricula],[MovimientoEnCuadricula]^-[MoverACasillaDerecha],[MovimientoEnCuadricula]^-[MoverACasillaArriba],[MovimientoEnCuadricula]^-[MoverACasillaAbajo],[MovimientoEnCuadricula]^-[MoverACasillaIzquierda],[MovimientoEnCuadricula]^-[MoverTodoAIzquierda],[MovimientoEnCuadricula]^-[MoverTodoADerecha],[MovimientoEnCuadricula]^-[MoverTodoArriba],[MovimientoEnCuadricula]^-[MoverTodoAbajo],[MovimientoEnCuadricula]^-[SiguienteFila],[MovimientoEnCuadricula]^-[SiguienteColumna])
+
+Los nombres de las clases son bastante autoexplicatorios. De todas formas, se explica:
+
+* "MoverACasilla..." Mueve al actor 1 casilla en la dirección correspondiente (si no se puede se lanza excepción).
+* "MoverTodoA..." Mueve al actor hasta el extremo indicado de la cuadrícula (siempre funciona)
+* "SiguienteFila" y "SiguienteColumna" Son exactamente lo mismo que "MoverACasillaAbajo" y "MoverACasillaDerecha", sólo que sólo pueden realizarse al principio de la fila/columna.
+
+La ventaja de este comportamiento es que no necesita argumentos, porque calcula las direcciones en base a la cuadrícula existente del actor:
+
+```javascript
+  actor.hacer_luego(MoverACasillaArriba)
+```
+
+De más está decir que para que los movimientos en cuadrícula funcionen, el actor debe tener seteada su `cuadricula`. Y la animación por defecto que ejecuta es "correr", como todo movimiento animado.
+
+### Comportamiento RecogerPorEtiqueta
+
+TODO
