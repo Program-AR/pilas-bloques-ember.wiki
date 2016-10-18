@@ -62,7 +62,7 @@ Como en Pilas Bloques hay varios comportamientos que realizan acciones sólo _al
 
 La clase `ComportamientoAnimado` tiene tres responsabilidades importantes, y son la razón de que esta exista: **animar**, definir **hooks adicionales** y definir **verificaciones**:
 
-1. Configurando un nombre de animación, **ejecuta una animación en un actor**. Esto se consigue ya sea pasando el argumento `nombreAnimacion` ó redefiniendo el método de mismo nombre.
+1. Configurando un nombre de animación, **ejecuta una animación en un actor**. Esto se consigue ya sea pasando el argumento `nombreAnimacion` ó redefiniendo el método de mismo nombre. Una vez terminado el comportamiento, vuelve a cargar la animación anterior que tenía el actor.
 1. Agrega dos **hooks** para ejecutar comportamiento, que se agregan al viejo hook "actualizar" (en esta clase, el `actualizar()` está deprecado):
   1. `preAnimacion()` se ejecutará antes de comenzar a animar al personaje.
   1. `postAnimacion()` se ejecutará luego de finalizar la animación del personaje.
