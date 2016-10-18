@@ -255,9 +255,15 @@ Ejemplo:
 
 ![movAnimado](imagenes/comportamientos/movAnim.gif)
 
-La animación por defecto que ejecuta todo movimiento animado es 'correr'.
+Aquí se puede notar el uso del `MovimientoAnimado` en conjunto con `Direct`. Notar que al avanzar hacia la izquierda "espeja" al actor. También es interesante notar otras cosas que nos regalan las superclases:
 
-Es interesante notar que `Direct` puede construirse de diferentes formas:
+* `ComportamientoAnimado` nos da el feature que antes y después de ejecutar el comportamiento, sigue la misma animación que había.
+* `ComportamientoAnimado` también nos da el feature de poder definir para el movimiento la animación "correr". De todas formas, si no se ponía dicho argumento, esa es la animación por defecto.
+* `ComportamientoConVelocidad` está definiendo la velocidad a la que se ejecuta.
+
+#### Direccion de movimiento
+
+`Direct` puede construirse de diferentes formas:
 
 ```javascript
   //Indicando un vector dirección
