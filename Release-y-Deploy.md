@@ -9,4 +9,4 @@ Para sacar una nueva versión del producto hay que seguir los siguientes pasos:
 7. Una vez que estamos seguros que la nueva versión está lista para distribuirse, destildar el check de pre-release para que se convierta en un **release _del posta_**. Esto hace que le salte una notificación de que hay una nueva versión para descargar a todos los que tengan Pilas Bloques instalado en el mundo!!
 
 ## Deploy
-El deploy de la versión web se hace desde el sitio, ver https://github.com/Program-AR/pilas-engine-bloques-website
+El deploy de la versión web se hace desde el sitio: https://github.com/Program-AR/pilas-engine-bloques-website. El proceso de deploy se explica en el [Makefile del proyecto](https://github.com/Program-AR/pilas-engine-bloques-website/blob/master/Makefile).
