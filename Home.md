@@ -1,7 +1,8 @@
-## Bienvenido a la wiki de pilas-bloques!
+## Welcome to Pilas Bloques Wiki!
 
-### Guías
-* [[Configuración del entorno de desarrollo|Configuracion-Entorno-de-Desarrollo]]: cómo instalar dependencias necesarias, clonar el repositorio, configuración y puesta en funcionamiento de manera local del proyecto.
+### Contribution
+* [[Glossary|Glossary]]: The app has a lot of code in Spanish, so it can be useful until we are able to translate it.
+* [[Development Environment|Development-environment-configuration]]: The starting point to develop, talks a bit about the **architecture**
 
 ### Release
-* [[Release y deploy|Release-y-Deploy]]: cómo crear un nuevo release y deployarlo al mundo.
+* [[Release and deploy|Release-y-Deploy]]: (Spanish) cómo crear un nuevo release y deployarlo al mundo. (Pilas Bloques team only)
