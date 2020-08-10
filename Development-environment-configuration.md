@@ -1,8 +1,12 @@
 Pilas Bloques architecture (as of August 2020) depends on several projects:
 
-
+![](imagenes/development/main.png)
+![](imagenes/development/proceds.png)
 
 To develop Pilas Bloques it is recommended to clone all these repos in the same folder:
+
+**Contribution note**: If you are going to perform Pull Requests to Pilas Bloques, you might want to fork the repos and clone your own fork. That way you have full control over commits to your repos, and then perform the pull requests to the main projects
+
 ```bash
 mkdir pilasbloques
 cd pilasbloques
