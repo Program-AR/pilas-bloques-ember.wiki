@@ -2,7 +2,6 @@
 
 ## Setup del proyecto
 
-* [[API Documentación de desarrollo|API-Documentación-de-desarrollo]]
 * [[Testing y automatización|Testing-y-automatización]]
 
 ## Diseño interno
