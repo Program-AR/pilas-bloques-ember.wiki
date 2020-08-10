@@ -4,7 +4,8 @@
 * [[Cloning the project and setup Dev Env|Development-environment-configuration]]
 * [[Testing y automatización|Testing-y-automatización]]
 
-## Diseño interno
+## Design / Diseño
 
+* [[Glossary|Glossary]]
 * [[Lenguaje y Bloques: Diseño viejo|Lenguaje-y-Bloques:-Diseño-viejo]]
 * [[Modelo de Comportamientos|Modelo-de-Comportamientos]]
