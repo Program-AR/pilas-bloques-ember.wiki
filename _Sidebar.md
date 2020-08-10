@@ -1,5 +1,3 @@
-# Desarrolladores
-
 ## Setup
 * [[Cloning the project and setup Dev Env|Development-environment-configuration]]
 * [[Testing y automatización|Testing-y-automatización]]
