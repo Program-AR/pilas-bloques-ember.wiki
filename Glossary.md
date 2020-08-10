@@ -10,3 +10,4 @@ General domain language:
 - _escena_ = scenario
 - _actor/personaje_ = actor/character
 - _comportamiento_ = behaviour
+- _bloque_ = block
