@@ -11,8 +11,8 @@ The challenge id defined on the challenge.json is already being used by an alrea
 The pilas-bloques-exercises dependency needs to be manually updated:
 
 1. Clone https://github.com/Program-AR/pilas-bloques-exercises on the same root folder as your pilas bloques repository.
-2. Checkout pilas-bloques-exercises to the CustomScene branch
-3. Run `npm install` on pilas-bloques-exercises
+2. Checkout pilas-bloques-exercises to the `CustomScene` branch (`git checkout CustomScene`).
+3. Run `npm install` on pilas-bloques-exercises.
 4. Run `npm run exercises:build` on pilas bloques.
 
 This should update the pilas-bloques-exercises dependency to the latest version. 
