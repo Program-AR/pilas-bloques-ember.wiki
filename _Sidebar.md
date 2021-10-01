@@ -9,3 +9,4 @@
 * [[Modelo de Comportamientos|Modelo-de-Comportamientos]]
 
 ## Custom challenges
+* [[Zip Structure| Expected-custom-challenge-zip-structure]]
