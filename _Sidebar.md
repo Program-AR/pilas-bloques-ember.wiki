@@ -10,4 +10,4 @@
 
 ## Custom challenges
 * [[Zip Structure| Expected-custom-challenge-zip-structure]]
-* [[Known issues|Known-issues-when-using-custom-challenges]]
+* [[Troubleshooting| Known-issues-when-using-custom-challenges]]
