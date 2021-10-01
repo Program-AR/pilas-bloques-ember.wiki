@@ -7,3 +7,5 @@
 * [[Glossary|Glossary]]
 * [[Lenguaje y Bloques: Diseño viejo|Lenguaje-y-Bloques:-Diseño-viejo]]
 * [[Modelo de Comportamientos|Modelo-de-Comportamientos]]
+
+## Custom challenges
