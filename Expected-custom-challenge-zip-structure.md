@@ -1,13 +1,14 @@
-Zip structure:
+## Zip structure:
+```
 challenge/: root folder
 challenge/challenge.json: challenge definition
 challenge/assets/background.png: challenge background
 challenge/assets/splashChallenge.png: splash challenge image
 challenge/assets/prizes/*.png: prizes images 
 challenge/assets/obstacles/*.png: obstacle images
+```
 
-
-Challenge.json structure example:
+## Challenge.json structure example:
 
 ```javascript
 {
