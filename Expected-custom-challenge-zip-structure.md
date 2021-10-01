@@ -35,8 +35,8 @@ challenge/assets/obstacles/*.png: obstacle images
     { "name" : "Hasta"},
     { "name": "EstoySobreElInicio"}, 
     { "name": "EstoySobreElFinal" },
-    {
-      "type": "action", //Custom block
+    { //Custom block
+      "type": "action", 
       "name": "Recoger por etiqueta",
       "description": "Contar fruta",
       "interactsWith": "Prize"
