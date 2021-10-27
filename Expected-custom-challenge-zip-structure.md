@@ -8,6 +8,8 @@ challenge/assets/prizes/*.png: prizes images
 challenge/assets/obstacles/*.png: obstacle images
 ```
 
+It is important to notice that all images should be PNG.
+
 ## Challenge.json structure example:
 
 ```javascript
