@@ -11,3 +11,6 @@
 ## Custom challenges
 * [[Zip Structure| Expected-custom-challenge-zip-structure]]
 * [[Troubleshooting| Known-issues-when-using-custom-challenges]]
+
+## Release and Deploy
+* [[Release y Deploy | Release-y-Deploy]]
