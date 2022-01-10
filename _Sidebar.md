@@ -6,7 +6,7 @@
 
 * [[Glossary|Glossary]]
 * [[Challenge Workspace screen components |Challenge-screen:--ChallengeWorkspace----main-components]]
-* [[What happens when you press "Run" & actividadTest |What-happens-when-you-press-"Run"-%26-actividadTest]] 
+* [[What happens when you press "Run" & actividadTest |What-happens-when-you-press-"Run"-&-actividadTest]] 
 * [[Lenguaje y Bloques: Diseño viejo|Lenguaje-y-Bloques:-Diseño-viejo]]
 * [[Modelo de Comportamientos|Modelo-de-Comportamientos]]
 
