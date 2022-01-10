@@ -1,4 +1,4 @@
-Pilas Bloques has an architecture where you have the `<Scene />` and the `<PilasBlockly />` main components. (See Challenge screen main components).
+Pilas Bloques has an architecture where you have the `<Scene />` and the `<PilasBlockly />` main components. (See [[Challenge Workspace screen components |Challenge-screen:--ChallengeWorkspace----main-components]]).
 
 When you press "Run" (Ejecutar) they talk to each other following this graph:
 
