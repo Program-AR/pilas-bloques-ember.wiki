@@ -14,3 +14,10 @@ Para sacar una nueva versión del producto hay que seguir los siguientes pasos:
 ## Deploy Web
 El deploy de la versión web se hace desde el sitio: https://github.com/Program-AR/pilas-engine-bloques-website. 
 Es sencillamente correr `npm run release` (ver nota arriba respecto de SSH). Luego Github Actions empaquetará el sitio y lo dejará preparado para que desde el servidor se construya la nueva imagen de docker. (Esto último no es automático)
+
+## Sobre hotfixes
+Hacemos hotfixes cuando queremos hacer un cambio especifico rápido, como un fix de un bug importante. Por esto, nos salteamos partes de la burocracia del proceso de release y deploy al hacer un hotfix. En general: 
+* El cambio del hotfix se hace directamente sobre **master**, no sobre develop.
+* No importan las notas de version para la gente
+* No se le envia un mail avisando al equipo de Program.ar para que prueben.
+* Sigue siendo importante probar los instaladores en local!
