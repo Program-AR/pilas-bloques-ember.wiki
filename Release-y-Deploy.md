@@ -1,5 +1,5 @@
 ## Release
-Para sacar una nueva versión del producto hay que seguir los siguientes pasos:
+Para sacar una nueva versión del producto hay que seguir los siguientes pasos (para **hotfixes** ver las aclaraciones abajo).
 1. Escribir los cambios más detallados tipo para devs [acá](https://github.com/Program-AR/pilas-bloques/blob/master/notasDeVersion.md) y los cambios de interfaz para la gente de a pie [acá](https://github.com/Program-AR/pilas-engine-bloques-website/blob/master/app/templates/notas-de-version.hbs) (en texto lindito y con gifs!) y **mandar los PRs**. Usar la fecha tentativa del deploy.
 2. **Mergear** los PRs de las notas de versión y luego mergear `develop -> master` (para ser más ordenamos tiramos un PR y lo mergeamos al toque).
 3. **Versionar package.json y taggear** desde master. Para eso usamos `npm run release:patch` (o el que corresponde) que resuelve ambas cosas. 
