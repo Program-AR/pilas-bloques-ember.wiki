@@ -2,18 +2,20 @@ Logueado con el usuario de Pilas Bloques, crear una entrada:
 
 ![imagen](https://user-images.githubusercontent.com/5421992/202522442-61b33cb3-e41e-4d4f-9206-ad346f522f5c.png)
 
-Luego Completar el texto con el formato siguiente:
-
-![imagen](https://user-images.githubusercontent.com/5421992/202522771-20c0cdee-9a96-4eb8-910c-badae58f1b67.png)
-
-
 Asegurándose de editar:
 * Fecha de la versión
+* Plantilla "No sidebar"
 * Tildar categoría "notas de versión"
 * Agregar una imagen destacada (abajo una nota al respecto)
 * Agregar un extracto
 
+![imagen](https://user-images.githubusercontent.com/5421992/207409547-6039bb96-7920-4062-ac18-581494570e64.png)
+
 ![imagen](https://user-images.githubusercontent.com/5421992/202522751-3965281b-774c-4bcf-9fe7-bb4a2fdb12cc.png)
+
+Luego Completar el texto con el formato siguiente:
+
+![imagen](https://user-images.githubusercontent.com/5421992/202522771-20c0cdee-9a96-4eb8-910c-badae58f1b67.png)
 
 
 ### Sobre la imagen destacada.
