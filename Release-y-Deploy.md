@@ -9,9 +9,9 @@ Para sacar una nueva versión del producto hay que seguir los siguientes pasos (
 4. Si corresponde porque hay novedades grandes,  **Mandar un mail** avisando al equipo de Program.ar para que nos ayuden a testear la app y que no hay problemas. La idea es que se descarguen desde releases y prueben la nueva versión en distintos Sistemas Operativos (Huayra, Mac, Windows) y que anden los nuevos features. Si no corresponde, al menos bajarse los instaladores de windows y debian y probarlos.
 5. Luego de todo esto, no olvidar hacer un _merge_ de `develop -> master` para tener en develop toda la historia!
 
-## Deploy Web
-El deploy de la versión web se hace desde el sitio: https://github.com/Program-AR/pilas-engine-bloques-website. 
-Es sencillamente correr `npm run release` (ver nota arriba respecto de SSH). Luego Github Actions empaquetará el sitio y lo dejará preparado para que desde el servidor se construya la nueva imagen de docker. (Esto último no es automático)
+## Deploy
+1. Deploy según el instructivo de containerization.
+2. No olvidar actualizar los links en el php del wordpress.
 
 ## Sobre hotfixes
 Hacemos hotfixes cuando queremos hacer un cambio especifico rápido, como un fix de un bug importante. Por esto, nos salteamos partes de la burocracia del proceso de release y deploy al hacer un hotfix. En general: 
