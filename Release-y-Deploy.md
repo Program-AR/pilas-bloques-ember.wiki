@@ -5,9 +5,10 @@ Para sacar una nueva versión del producto hay que seguir los siguientes pasos (
  > Nota: El comando conviene realizarse con el origin clonado por ssh. ¿Por qué? Porque hace 2 push sucesivos, entonces pide user/pass 2 veces, y _el segundo prompt del nombre está escondido_, no se nota que te está pidiendo user y pass.
  > 
  > Si sucedió error, antes de pasar al siguiente punto asegurarse de que estén pusheados todos los commits.
-3. Cuando Github Actions se encuentra con un tag nuevo, y los tests corren, **arma los ejecutables/instaladores** y los sube a un [release de Github](https://github.com/Program-AR/pilas-bloques/releases) que está asociado a ese tag creado en el punto anterior. Ver que se hayan subido los ejecutables al release luego de que corran las actions.
-4. Si corresponde porque hay novedades grandes,  **Mandar un mail** avisando al equipo de Program.ar para que nos ayuden a testear la app y que no hay problemas. La idea es que se descarguen desde releases y prueben la nueva versión en distintos Sistemas Operativos (Huayra, Mac, Windows) y que anden los nuevos features. Si no corresponde, al menos bajarse los instaladores de windows y debian y probarlos.
-5. Luego de todo esto, no olvidar hacer un _merge_ de `develop -> master` para tener en develop toda la historia!
+3. El script de release te da un link que crea un release en Github con la descripción detallada de los commits. Darle "Publish" a ese release para que queden esos cambios registrados.
+4. Cuando Github Actions se encuentra con un tag nuevo, y los tests corren, **arma los ejecutables/instaladores** y los sube a un [release de Github](https://github.com/Program-AR/pilas-bloques/releases) que está asociado a ese tag creado en el punto anterior. Ver que se hayan subido los ejecutables al release luego de que corran las actions.
+5. Si corresponde porque hay novedades grandes,  **Mandar un mail** avisando al equipo de Program.ar para que nos ayuden a testear la app y que no hay problemas. La idea es que se descarguen desde releases y prueben la nueva versión en distintos Sistemas Operativos (Huayra, Mac, Windows) y que anden los nuevos features. Si no corresponde, al menos bajarse los instaladores de windows y debian y probarlos.
+6. Luego de todo esto, no olvidar hacer un _merge_ de `develop -> master` para tener en develop toda la historia!
 
 ## Deploy
 1. Deploy según el instructivo de containerization.
