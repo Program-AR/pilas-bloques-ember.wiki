@@ -2,7 +2,7 @@
 Para sacar una nueva versión del producto hay que seguir los siguientes pasos (para **hotfixes** ver las aclaraciones abajo).
 1. Escribir los cambios más detallados tipo para devs [acá](https://github.com/Program-AR/pilas-bloques/blob/master/notasDeVersion.md) y los cambios de interfaz para la gente de a pie [en las novedades de wordpress como dice acá](https://github.com/Program-AR/pilas-bloques/wiki/Notas-de-versi%C3%B3n-para-el-sitio:-Gu%C3%ADa-de-formato) (en texto lindito y con gifs!) y **mandar los PRs**. Usar la fecha tentativa del deploy.
 2. **Mergear** los PRs de las notas de versión.
-3. **Versionar package.json y taggear** desde develop. Para eso usamos `npm run release:patch` (o el que corresponde) que resuelve ambas cosas.
+3. **Versionar package.json y taggear** desde develop. Para eso usamos `npm run release` (o el que corresponde) que resuelve ambas cosas.
  > Nota: El comando conviene realizarse con el origin clonado por ssh. ¿Por qué? Porque hace 2 push sucesivos, entonces pide user/pass 2 veces, y _el segundo prompt del nombre está escondido_, no se nota que te está pidiendo user y pass.
  > 
  > Si sucedió error, antes de pasar al siguiente punto asegurarse de que estén pusheados todos los commits.
