@@ -1,3 +1,5 @@
+**La idea de escribir las notas de versión es poder responder la pregunta _"¿Vale la pena descargarme la nueva versión?"_ del usuario de Pilas Bloques**. Con eso en ente, seguir los siguientes pasos:
+
 Logueado con el usuario de Pilas Bloques, crear una entrada:
 
 ![imagen](https://user-images.githubusercontent.com/5421992/202522442-61b33cb3-e41e-4d4f-9206-ad346f522f5c.png)
