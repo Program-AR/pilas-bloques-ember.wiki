@@ -6,8 +6,9 @@ Logueado con el usuario de Pilas Bloques, crear una entrada:
 
 Asegurándose de editar:
 * Fecha de la versión
-* Plantilla "No sidebar"
+* Plantilla "No sidebar" (Seleccionar "Plantilla por defecto")
 * Tildar categoría "notas de versión"
+* Agregar la etiqueta "Nota de versión"
 * Agregar una imagen destacada (abajo una nota al respecto)
 * Agregar un extracto
 
